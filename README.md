@@ -1,3 +1,6 @@
+GitHub URL:https://github.com/SyedShabaz18/CustomProductConfigurator
+Video Demo Link:
+
 # Custom Product Configurator
 
 A Salesforce-based product configuration application built using **Apex, Lightning Web Components (LWC), and Salesforce DX**. The project is designed to help sales representatives explore configurable products, calculate pricing, and validate product compatibility through a guided interface.
