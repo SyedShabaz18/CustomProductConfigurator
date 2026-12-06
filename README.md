@@ -1,4 +1,4 @@
-Documentation Link:https://docs.google.com/document/d/18hry-VhYUZv_KAKb73uYusyTCH5Ea2nu/edit?usp=sharing&ouid=105825599514020738362&rtpof=true&sd=true
+Documentation Link:https://docs.google.com/document/d/1hCwie9yQJH_-o1gjUtjxhpSOndi_sZo-/edit?usp=sharing&ouid=105825599514020738362&rtpof=true&sd=true
 
 GitHub URL:https://github.com/SyedShabaz18/CustomProductConfigurator                                                                                                                          
 Video Demo Link:https://drive.google.com/file/d/1Xf9B_YZM0SAlMMwmv314suhBVF_FNIm2/view?usp=sharing
