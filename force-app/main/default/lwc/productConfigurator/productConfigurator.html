@@ -1,0 +1,154 @@
+<template>
+    <lightning-card title="Custom Product Configurator"
+                    icon-name="standard:product">
+
+        <div class="slds-p-around_medium">
+
+            <div class="slds-grid slds-wrap slds-grid_align-spread slds-m-bottom_medium">
+                <div>
+                    <p class="slds-text-heading_small">Select Your Products</p>
+                    <p class="slds-text-color_weak">
+                        Choose products and adjust their quantities.
+                    </p>
+                </div>
+
+                <lightning-button
+                    label="Refresh Products"
+                    icon-name="utility:refresh"
+                    onclick={loadProducts}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading products">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={products.length}>
+                <template for:each={products} for:item="product">
+                    <div key={product.Id} class="slds-box slds-m-bottom_small">
+                        <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                            <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                                <lightning-input
+                                    type="checkbox"
+                                    label={product.Name}
+                                    checked={product.selected}
+                                    data-id={product.Id}
+                                    onchange={handleProductSelection}>
+                                </lightning-input>
+
+                                <p class="slds-text-body_small slds-m-left_large">
+                                    SKU: {product.SKU__c}
+                                </p>
+                                <p class="slds-text-body_small slds-m-left_large">
+                                    Category: {product.Product_Category__c}
+                                </p>
+                                <p class="slds-text-body_small slds-m-left_large">
+                                    {product.Product_Description__c}
+                                </p>
+                                <p class="slds-text-body_small slds-m-left_large">
+                                    Price:
+                                    <lightning-formatted-number
+                                        value={product.Product_Price__c}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </p>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                                <lightning-input
+                                    type="number"
+                                    label="Quantity"
+                                    min="1"
+                                    step="1"
+                                    value={product.quantity}
+                                    disabled={product.quantityDisabled}
+                                    data-id={product.Id}
+                                    onchange={handleQuantityChange}>
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:false={products.length}>
+                    <p class="slds-text-color_weak slds-p-around_medium">
+                        No active products found.
+                    </p>
+                </template>
+            </template>
+
+            <template if:true={hasSelectedProducts}>
+                <div class="slds-box slds-theme_shade slds-m-top_large">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                        Configuration Summary
+                    </h2>
+
+                    <p>Selected Products: {selectedCount}</p>
+
+                    <p class="slds-text-heading_large slds-m-top_small">
+                        Total Price:
+                        <lightning-formatted-number
+                            value={totalPrice}
+                            format-style="currency"
+                            currency-code="INR">
+                        </lightning-formatted-number>
+                    </p>
+
+                    <lightning-input
+                        label="Configuration Name"
+                        value={configurationName}
+                        onchange={handleConfigurationNameChange}
+                        placeholder="Enter configuration name"
+                        required>
+                    </lightning-input>
+
+                    <lightning-button
+                        label="Save Configuration"
+                        variant="brand"
+                        class="slds-m-top_medium"
+                        onclick={handleSaveConfiguration}
+                        disabled={isSaving}>
+                    </lightning-button>
+
+                    <template if:true={isSaving}>
+                        <lightning-spinner
+                            alternative-text="Saving configuration"
+                            size="small">
+                        </lightning-spinner>
+                    </template>
+
+                    <template if:true={successMessage}>
+                        <p class="slds-text-color_success slds-m-top_medium">
+                            {successMessage}
+                        </p>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={hasCompatibilityErrors}>
+                <div class="slds-box slds-theme_error slds-m-top_medium">
+                    <h3 class="slds-text-heading_small">
+                        Compatibility Warnings
+                    </h3>
+
+                    <template for:each={compatibilityErrors} for:item="error">
+                        <p key={error} class="slds-m-top_x-small">
+                            {error}
+                        </p>
+                    </template>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
