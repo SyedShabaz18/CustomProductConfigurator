@@ -1,5 +1,5 @@
 GitHub URL:https://github.com/SyedShabaz18/CustomProductConfigurator
-Video Demo Link:
+Video Demo Link:https://drive.google.com/file/d/1Xf9B_YZM0SAlMMwmv314suhBVF_FNIm2/view?usp=sharing
 
 # Custom Product Configurator
 
