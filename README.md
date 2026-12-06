@@ -1,58 +1,191 @@
-# Salesforce DX Project
+# Custom Product Configurator
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A Salesforce-based product configuration application built using **Apex, Lightning Web Components (LWC), and Salesforce DX**. The project is designed to help sales representatives explore configurable products, calculate pricing, and validate product compatibility through a guided interface.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+---
 
-## Prerequisites
+## Overview
 
-Before you start, make sure you have:
+The Custom Product Configurator aims to simplify the process of building customized product configurations within Salesforce.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+It combines structured product data, Apex business logic, and a Lightning Web Component interface to support product selection and configuration workflows.
+
+The application focuses on:
+
+- Retrieving active configurable products.
+- Calculating configuration prices based on selected products and quantities.
+- Validating product selections against compatibility rules.
+- Providing a custom Lightning interface for product configuration.
+
+## Key Features
+
+- **Product Management:** Custom Salesforce objects for maintaining configurable products and related configuration information.
+- **Active Product Retrieval:** Apex service method to retrieve active products.
+- **Dynamic Price Calculation:** Server-side Apex logic to calculate the total price using selected product IDs and quantities.
+- **Compatibility Validation:** Apex validation logic to check selected products against defined compatibility rules.
+- **Custom User Interface:** Lightning Web Component (LWC) for the product configuration experience.
+- **Metadata-Driven Development:** Salesforce objects, fields, Apex classes, and Lightning components maintained as source files.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Salesforce Platform | Application platform |
+| Apex | Backend business logic |
+| Lightning Web Components | Custom user interface |
+| Salesforce DX | Source-driven development |
+| Salesforce CLI | Deployment and org management |
+| Visual Studio Code | Development environment |
+| Git & GitHub | Version control and source management |
+
+## Project Architecture
+
+The application follows a simple Salesforce development architecture:
+
+```text
+Custom Product Configurator
+│
+├── Lightning Web Component
+│   └── productConfigurator
+│       ├── productConfigurator.html
+│       ├── productConfigurator.js
+│       └── productConfigurator.js-meta.xml
+│
+├── Apex Classes
+│   ├── ProductConfigurationService.cls
+│   └── ProductConfigurationServiceTest.cls
+│
+└── Custom Salesforce Objects
+    ├── Configurable Product
+    ├── Product Configuration
+    ├── Configuration Item
+    ├── Configuration Line Item
+    ├── Configuration Recommendation
+    ├── Compatibility Rule
+    ├── Bundle Product
+    └── Product Bundle
+```
+
+## Apex Service
+
+The `ProductConfigurationService` class contains the primary server-side business logic.
+
+| Method | Description |
+|---|---|
+| `getActiveProducts()` | Retrieves active configurable products. |
+| `calculateTotalPrice(productIds, quantities)` | Calculates the total price for selected products and their quantities. |
+| `validateCompatibility(productIds)` | Validates selected products against configured compatibility rules. |
 
 ## Project Structure
 
-Your DX project follows this structure:
+```text
+CustomProductConfigurator/
+│
+├── config/
+├── force-app/
+│   └── main/
+│       └── default/
+│           ├── classes/
+│           │   ├── ProductConfigurationService.cls
+│           │   └── ProductConfigurationServiceTest.cls
+│           │
+│           ├── lwc/
+│           │   └── productConfigurator/
+│           │       ├── productConfigurator.html
+│           │       ├── productConfigurator.js
+│           │       └── productConfigurator.js-meta.xml
+│           │
+│           └── objects/
+│
+├── scripts/
+├── sfdx-project.json
+└── README.md
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Setup and Installation
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+### Prerequisites
 
-## Get Started
+- Salesforce Developer Edition or another suitable Salesforce development org.
+- Salesforce CLI.
+- Visual Studio Code.
+- Salesforce Extension Pack.
+- Git.
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+### 1. Clone the Repository
 
-## Common Salesforce CLI Commands
+```bash
+git clone https://github.com/SyedShabaz18/CustomProductConfigurator.git
+```
 
-Here are common CLI commands that you'll use the most:
+### 2. Navigate to the Project
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+```bash
+cd CustomProductConfigurator
+```
 
-## Use Agentforce Vibes to Build Lightning Apps
+### 3. Authorize Your Salesforce Org
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+```bash
+sf org login web
+```
 
-## Additional Resources
+Follow the browser instructions to authorize your Salesforce development org.
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+### 4. Deploy the Project
 
+```bash
+sf project deploy start --source-dir force-app/main/default
+```
+
+### 5. Open Your Salesforce Org
+
+```bash
+sf org open
+```
+
+## Testing
+
+The project includes an Apex test class:
+
+`ProductConfigurationServiceTest.cls`
+
+It is intended to test the Apex service functionality and its business logic.
+
+Run the Apex test class using:
+
+```bash
+sf apex run test --class-names ProductConfigurationServiceTest --result-format human --wait 10
+```
+
+Test execution results should be verified in the target Salesforce org.
+
+## Future Enhancements
+
+Potential enhancements for the application include:
+
+- Advanced product recommendation workflows.
+- Enhanced configuration persistence and management.
+- More detailed compatibility validation.
+- Improved user experience and configuration summaries.
+- Additional automated test coverage.
+
+## Project Information
+
+**Project Name:** Custom Product Configurator
+
+**Platform:** Salesforce
+
+**Project Category:** Custom Development (Apex, LWC, Integrations)
+
+**Developer:** Syed Shabaz
+
+---
+
+## License
+
+This project is intended for educational and portfolio purposes.
+
+---
+
+**Built with Salesforce Apex, Lightning Web Components, and Salesforce DX.**
